@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
-#include "bytearray/bytearray.h"
+#include "bytearray.h"
 
 void printUsageInfo(char* progName){
 #ifdef _WIN32
