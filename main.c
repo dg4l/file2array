@@ -41,10 +41,10 @@ bool fileToArray(char* in_filename, char* out_filename){
     }
     FILE* out = fopen(out_filename, "w"); 
     stripAndReplaceInvalidChars(in_filename);
-    fprintf(out, "const char %s[%d] = {", in_filename, file->bufsize);
-    for (size_t i = 0; i < file->bufsize; ++i){
+    fprintf(out, "const char %s[%zu] = {", in_filename, file->size);
+    for (size_t i = 0; i < file->size; ++i){
         fprintf(out, "0x%X", file->buf[i]);
-        if (i != file->bufsize - 1){
+        if (i != file->size - 1){
             fprintf(out, ", ");
         }
     }
